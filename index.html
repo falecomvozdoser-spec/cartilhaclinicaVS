@@ -240,12 +240,16 @@
   @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
   .contact-row{
     display:flex;
+    flex-wrap:nowrap;
     justify-content:space-between;
     align-items:center;
     padding:10px 0;
     border-bottom:1px solid rgba(255,255,255,0.08);
     font-size:0.92rem;
+    gap:10px;
   }
+  .contact-row > span:first-child{flex:1 1 auto; min-width:0;}
+  .contact-row > span:last-child{flex:none; white-space:nowrap;}
   .card:not(.dark) .contact-row{border-bottom:1px solid #eef4f3;}
   .contact-row:last-child{border-bottom:none;}
   .pill{
@@ -304,7 +308,7 @@ const sections = [
       <div class="grid2">
         <div class="card">
           <h3>Missão</h3>
-          <p>Direcionamos pessoas com acolhimento e técnicas personalizadas que geram transformações internas, para que elas vivam com mais clareza, inteligência emocional, comunicação e expressividade efetivas, e qualidade nos relacionamentos.</p>
+          <p>Direcionamos pessoas com acolhimento e técnicas personalizadas que geram transformações internas para que elas vivam com mais clareza, inteligência emocional, comunicação, expressividade efetiva e qualidade nos relacionamentos.</p>
         </div>
         <div class="card">
           <h3>Visão</h3>
@@ -318,16 +322,17 @@ const sections = [
       </div>
       <div class="card">
         <h3>Código de conduta</h3>
-        <p>Todos os profissionais deverão atuar com ética, respeito, confidencialidade, responsabilidade técnica e comunicação não violenta. Não serão toleradas condutas incompatíveis com os valores institucionais.</p>
+        <p>Todos os profissionais deverão atuar com ética, respeito, confidencialidade, responsabilidade técnica e Comunicação com Propósito. Não serão toleradas condutas incompatíveis com os valores institucionais.</p>
         <p>O lembrete da nossa união e o exercício da demonstração do verdadeiro relacionamento tornarão nossa entrega carinhosa, efetiva e boa para todos.</p>
+        <a href="https://drive.google.com/file/d/1gP31RvPlDv8JhYgzumKO_VA_4MSkGrTD/view?usp=sharing" class="cta-btn" style="display:flex; width:fit-content; margin:0 auto; text-transform:uppercase; letter-spacing:0.03em;">Acesse a apostila Terapia da Comunicação ↗</a>
       </div>
     `
   },
   {
     id:'atendimento',
     label:'Atendimento ao Paciente',
-    title:'Serviços & Atendimento ao Paciente',
-    sub:'O que oferecemos e como acolhemos quem chega até nós.',
+    title:'Atendimento ao Paciente',
+    sub:'Serviços, acolhimento, registro, secretaria, terapeutas, agendamentos e prontuários — tudo em um só lugar.',
     html:`
       <div class="card">
         <h3>Serviços oferecidos</h3>
@@ -337,7 +342,7 @@ const sections = [
       <div class="card">
         <h3>Atendimento ao paciente</h3>
         <p>No Voz do Ser, o paciente é sempre compreendido como alguém que chega à clínica em busca de cuidado pontual. Ele não está, necessariamente, em treinamento mental ou em processo de formação, como nossos alunos, e por isso é acolhido em um ambiente seguro, ético, respeitoso, amoroso e profissional, dentro do contexto clínico.</p>
-        <p>A partir da primeira sessão ou avaliação, cabe à dupla de terapeutas sugerir a conduta terapêutica de continuidade e indicar os profissionais mais adequados para o caso, sempre comunicando o paciente com clareza sobre os próximos passos do seu cuidado.</p>
+        <p>A partir da primeira sessão ou avaliação, cabe à dupla de Terapeutas da Comunicação sugerir a conduta terapêutica de continuidade e indicar os profissionais mais adequados para o caso, sempre comunicando o paciente com clareza sobre os próximos passos do seu cuidado.</p>
       </div>
       <div class="card">
         <h3>Registro do atendimento</h3>
@@ -359,36 +364,6 @@ const sections = [
           <li>Solicita dados do paciente para notas fiscais e/ou recibo, quando solicitado.</li>
         </ul>
       </div>
-    `
-  },
-  {
-    id:'financeiro',
-    label:'Financeiro',
-    title:'Financeiro',
-    sub:'Políticas de pagamento dos pacientes e remuneração dos profissionais.',
-    html:`
-      <div class="card">
-        <h3>Políticas financeiras</h3>
-        <p>Todas as sessões deverão ser pagas antes da sua realização, em até 48 horas de antecedência. No caso de o paciente ter um pacote, a sugestão de renovação será feita pela secretaria após ele cumprir todas as sessões já pagas. Não há renovação de pacote se houver alguma sessão pendente.</p>
-        <div class="callout"><strong>Importante:</strong><p>Renovação de pacotes, cobranças e orientações financeiras são atribuições exclusivas da secretaria — o terapeuta não está autorizado a tratar assuntos financeiros com o paciente.</p></div>
-      </div>
-      <div class="card">
-        <h3>Pagamento do profissional</h3>
-        <p>Do valor de cada sessão, o Voz do Ser destina 40% à estrutura que sustenta o seu trabalho clínico: o cuidado metodológico e a supervisão, a gestão financeira, jurídica e fiscal, a comunicação e a captação de novos pacientes, e toda a operação que permite que você se dedique só ao que faz de melhor — atender. A parte do terapeuta da Comunicação corresponde aos 60% restantes do valor de cada atendimento efetivamente realizado e cobrado pelo Voz do Ser.</p>
-        <ul>
-          <li>Atendimento em dupla (modalidade padrão da Terapia da Comunicação): os 60% são divididos igualmente entre os dois profissionais — 30% para cada um;</li>
-          <li>Atendimentos individuais — fonoaudiologia, aulas de canto, consultoria de carreira ou outros serviços prestados por um único profissional: os 60% são integralmente do(a) profissional responsável.</li>
-        </ul>
-        <p style="margin-top:14px;">Você receberá os valores dos seus atendimentos até o dia 5 de cada mês. Nesse dia, você também recebe um relatório detalhado, preparado pela Diretoria Financeira, com todos os atendimentos, cursos, descontos e a descrição dos serviços considerados no cálculo. Qualquer dúvida, fale com a Sabrina.</p>
-      </div>
-    `
-  },
-  {
-    id:'terapeutas',
-    label:'Terapeutas & Agendamentos',
-    title:'Responsabilidades dos Terapeutas & Agendamentos',
-    sub:'Condução terapêutica, continuidade do cuidado e organização da agenda.',
-    html:`
       <div class="card">
         <h3>Responsabilidades dos terapeutas</h3>
         <p>Compete aos profissionais a condução terapêutica, a elaboração das propostas de continuidade do tratamento, o registro dos atendimentos e a comunicação adequada com o paciente e a equipe.</p>
@@ -408,6 +383,57 @@ const sections = [
           <li>A secretária agenda atendimentos com meia hora de intervalo entre um e outro quando a mesma sala for usada;</li>
           <li>Não agendaremos atendimentos com horários muito próximos uns dos outros — será sempre respeitado o espaçamento de 30 minutos, considerando o respiro dos terapeutas e a organização das salas.</li>
         </ul>
+      </div>
+      <div class="card">
+        <h3>Prontuários</h3>
+        <p>Ao final de cada atendimento, os terapeutas têm duas tarefas a cumprir:</p>
+        <ol>
+          <li>Registrar a sessão no arquivo individual do paciente no Drive, com a evolução e o que aconteceu no atendimento. Sempre que possível, o registro deve ser feito durante a própria sessão, garantindo que ele realmente aconteça. Caso não seja feito na hora, os terapeutas têm até <strong>3 dias</strong> para registrar.</li>
+          <li>Em caso de sessão inicial de triagem para um pacote de comunicação e/ou expressividade, cabe à dupla de terapeutas desenhar uma proposta de sessões multidisciplinares a partir das demandas do paciente, indicando os profissionais ideais para atendê-lo (o "Programa de Comunicação e Expressividade" já tem uma estrutura pronta, que pode ser ajustada conforme a necessidade avaliada pelos terapeutas).</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Política de atrasos</h3>
+        <p>Mantemos tolerância máxima de 15 minutos para atrasos dos pacientes, mas a terapia mantém a duração prevista — uma sessão de 1h dura 1h. Caso o paciente atrase mais de 15 minutos, a sessão será considerada realizada.</p>
+      </div>
+    `
+  },
+  {
+    id:'comunicacao-paciente',
+    label:'Comunicação com Paciente',
+    title:'Comunicação com o Paciente',
+    sub:'Linguagem, canais oficiais e atendimento infantojuvenil.',
+    html:`
+      <div class="card">
+        <h3>Diretrizes gerais</h3>
+        <p>A comunicação deverá ocorrer prioritariamente pelos grupos institucionais. Não devem ser realizados treinamentos terapêuticos por aplicativos de mensagens, e recomenda-se observância ao horário institucional de funcionamento.</p>
+        <p>Em caso de atendimento de Terapia da Comunicação, o terapeuta deverá aplicar durante as sessões somente a metodologia "Comunicação com Propósito", abstendo-se de introduzir ferramentas, técnicas ou abordagens que extrapolem ou descaracterizem a metodologia do Instituto nos atendimentos prestados sob o nome da Clínica Voz do Ser.</p>
+        <ul>
+          <li>O paciente deve ser chamado sempre pelo nome;</li>
+          <li>Podem ser utilizadas expressões carinhosas discretas, como "querido" ou "querida". Evite "meu amor", como usamos na escola — com alunos da escola que migram para a clínica, podemos manter a intimidade nas tratativas;</li>
+          <li>As despedidas devem ser profissionais e acolhedoras: agradeça a confiança e se mantenha à disposição;</li>
+          <li>Não realizamos exercícios, orientações terapêuticas ou treinamentos mentais por WhatsApp;</li>
+          <li>Todo contato com o paciente deve acontecer exclusivamente no grupo, após a criação deste;</li>
+          <li>Para responder mensagens no grupo, seguimos o horário de funcionamento da clínica: até às 20h.</li>
+        </ul>
+        <div class="callout"><strong>Se o paciente escrever no privado:</strong><p>Observe junto ao parceiro(a) de atendimento e avalie se o caminho é responder no privado — trazendo acolhimento e o contexto de que o outro terapeuta será informado — ou conduzir a conversa imediatamente para o grupo, também com contexto e clareza.</p></div>
+      </div>
+      <div class="card">
+        <h3>Atendimento infantojuvenil</h3>
+        <p>Todos os procedimentos envolvendo crianças e adolescentes devem observar integralmente o Estatuto da Criança e do Adolescente (ECA) e as normas profissionais aplicáveis, dos 12 aos 18 anos.</p>
+        <ol>
+          <li>O responsável entra em contato (se a criança/adolescente entrar em contato diretamente, a secretária direciona para um responsável);</li>
+          <li>A secretária trata a parte burocrática (agendas, escolha de terapeutas e financeiro) com o responsável:
+            <ul>
+              <li>Solicita áudio dos pais contextualizando a demanda do menor;</li>
+              <li>Com celular próprio, contextualiza os pais de que criamos um grupo com a criança/adolescente e os terapeutas, e que podem participar se desejarem;</li>
+              <li>Sem celular próprio, criamos o grupo com pais e terapeutas;</li>
+              <li>Grupos sem os pais: cobrança e agendamento no particular com eles, sempre contextualizando os terapeutas;</li>
+              <li>Alunos de canto: mantemos os pais no grupo para agendas e cobranças, a pedido das professoras.</li>
+            </ul>
+          </li>
+          <li>Após a intervenção terapêutica: os terapeutas não precisam chamar os pais na sala, mas recomendamos áudio com pontos-chave; se houver riscos observados, avisam ao menor sobre a necessidade de comunicar o responsável, dando a ele a opção de fazê-lo pessoalmente ou deixar com os terapeutas.</li>
+        </ol>
       </div>
     `
   },
@@ -472,61 +498,47 @@ const sections = [
     `
   },
   {
-    id:'comunicacao-paciente',
-    label:'Comunicação com Paciente',
-    title:'Comunicação com o Paciente',
-    sub:'Linguagem, canais oficiais e atendimento infantojuvenil.',
+    id:'comunicacao-interna',
+    label:'Comunicação Interna',
+    title:'Comunicação Interna',
+    sub:'Como e para que usamos cada grupo do WhatsApp.',
     html:`
       <div class="card">
-        <h3>Diretrizes gerais</h3>
-        <p>A comunicação deverá ocorrer prioritariamente pelos grupos institucionais. Não devem ser realizados treinamentos terapêuticos por aplicativos de mensagens, e recomenda-se observância ao horário institucional de funcionamento.</p>
-        <p>Em caso de atendimento de Terapia da Comunicação, o terapeuta deverá aplicar durante as sessões somente a metodologia "Comunicação com Propósito", abstendo-se de introduzir ferramentas, técnicas ou abordagens que extrapolem ou descaracterizem a metodologia do Instituto nos atendimentos prestados sob o nome da Clínica Voz do Ser.</p>
+        <p>Todos os grupos institucionais devem ser utilizados exclusivamente para suas respectivas finalidades, com objetividade, cordialidade e respeito.</p>
+      </div>
+      <div class="card">
+        <h3>1. Equipe de Atendimento VS</h3>
+        <p>Reúne somente os profissionais que atendem no Voz do Ser — Terapeutas da Comunicação e quem atende outras modalidades (fono, canto, carreira, expressividade). Trocamos informações sobre o Voz do Ser, avisos importantes, comunicados entre terapeutas e convites para celebrações, passeios e novidades.</p>
+      </div>
+      <div class="card">
+        <h3>2. Agendamentos Clínica Voz do Ser</h3>
+        <p>Grupo fechado, apenas para a secretária avisar sobre demandas do paciente ou solicitar horários para agendamento de sessão ou aula.</p>
+        <p>Ao ser marcado, o terapeuta envia suas opções de horário para o telefone particular da secretaria. Em sessões conjuntas, quem vir a mensagem primeiro aciona o parceiro no particular, alinha a agenda e apenas um dos dois responde à secretaria. Confirme com ✅ para sabermos que está ciente — após 8h sem resposta, a secretária reenvia um lembrete.</p>
+        <p>Ao retornar, a mensagem deve ser objetiva:</p>
         <ul>
-          <li>O paciente deve ser chamado sempre pelo nome;</li>
-          <li>Podem ser utilizadas expressões carinhosas discretas, como "querido" ou "querida". Evite "meu amor", como usamos na escola — com alunos da escola que migram para a clínica, podemos manter a intimidade nas tratativas;</li>
-          <li>As despedidas devem ser profissionais e acolhedoras: agradeça a confiança e se mantenha à disposição;</li>
-          <li>Não realizamos exercícios, orientações terapêuticas ou treinamentos mentais por WhatsApp;</li>
-          <li>Todo contato com o paciente deve acontecer exclusivamente no grupo, após a criação deste;</li>
-          <li>Para responder mensagens no grupo, seguimos o horário de funcionamento da clínica: até às 20h.</li>
+          <li>Nome do paciente:</li>
+          <li>Nome dos terapeutas:</li>
+          <li>Possibilidades de dias e horários:</li>
         </ul>
-        <div class="callout"><strong>Se o paciente escrever no privado:</strong><p>Observe junto ao parceiro(a) de atendimento e avalie se o caminho é responder no privado — trazendo acolhimento e o contexto de que o outro terapeuta será informado — ou conduzir a conversa imediatamente para o grupo, também com contexto e clareza.</p></div>
+        <div class="callout"><p style="margin:0;">Somente as informações acima deverão estar contidas na mensagem.</p></div>
       </div>
       <div class="card">
-        <h3>Atendimento infantojuvenil</h3>
-        <p>Todos os procedimentos envolvendo crianças e adolescentes devem observar integralmente o Estatuto da Criança e do Adolescente (ECA) e as normas profissionais aplicáveis, dos 12 aos 18 anos.</p>
-        <ol>
-          <li>O responsável entra em contato (se a criança/adolescente entrar em contato diretamente, a secretária direciona para um responsável);</li>
-          <li>A secretária trata a parte burocrática (agendas, escolha de terapeutas e financeiro) com o responsável:
-            <ul>
-              <li>Solicita áudio dos pais contextualizando a demanda do menor;</li>
-              <li>Com celular próprio, contextualiza os pais de que criamos um grupo com a criança/adolescente e os terapeutas, e que podem participar se desejarem;</li>
-              <li>Sem celular próprio, criamos o grupo com pais e terapeutas;</li>
-              <li>Grupos sem os pais: cobrança e agendamento no particular com eles, sempre contextualizando os terapeutas;</li>
-              <li>Alunos de canto: mantemos os pais no grupo para agendas e cobranças, a pedido das professoras.</li>
-            </ul>
-          </li>
-          <li>Após a intervenção terapêutica: os terapeutas não precisam chamar os pais na sala, mas recomendamos áudio com pontos-chave; se houver riscos observados, avisam ao menor sobre a necessidade de comunicar o responsável, dando a ele a opção de fazê-lo pessoalmente ou deixar com os terapeutas.</li>
-        </ol>
-      </div>
-    `
-  },
-  {
-    id:'prontuarios',
-    label:'Prontuários & Atrasos',
-    title:'Prontuários & Política de Atrasos',
-    sub:'Registro dos atendimentos e regras de tolerância.',
-    html:`
-      <div class="card">
-        <h3>Prontuários</h3>
-        <p>Ao final de cada atendimento, os terapeutas têm duas tarefas a cumprir:</p>
-        <ol>
-          <li>Registrar a sessão no arquivo individual do paciente no Drive, com a evolução e o que aconteceu no atendimento. Sempre que possível, o registro deve ser feito durante a própria sessão, garantindo que ele realmente aconteça. Caso não seja feito na hora, os terapeutas têm até <strong>3 dias</strong> para registrar.</li>
-          <li>Em caso de sessão inicial de triagem para um pacote de comunicação e/ou expressividade, cabe à dupla de terapeutas desenhar uma proposta de sessões multidisciplinares a partir das demandas do paciente, indicando os profissionais ideais para atendê-lo (o "Programa de Comunicação e Expressividade" já tem uma estrutura pronta, que pode ser ajustada conforme a necessidade avaliada pelos terapeutas).</li>
-        </ol>
+        <h3>3. Grupos sobre pacientes</h3>
+        <p><strong>Pacientes de terapia:</strong> grupo com secretária, terapeutas e paciente — onde acontecem agendamento, cobrança e envio dos treinos, além de ser o canal com os terapeutas. Alguns pacientes pedem que a secretária não participe, por privacidade; nesses casos, as burocracias seguem no particular.</p>
       </div>
       <div class="card">
-        <h3>Política de atrasos</h3>
-        <p>Mantemos tolerância máxima de 15 minutos para atrasos dos pacientes, mas a terapia mantém a duração prevista — uma sessão de 1h dura 1h. Caso o paciente atrase mais de 15 minutos, a sessão será considerada realizada.</p>
+        <h3>4. Pacientes de Programas de Comunicação</h3>
+        <p>Como esses programas envolvem diversos profissionais, temos um grupo com os cuidadores para acompanhamento do pacote e alinhamento de agendas ("Cuidadores do Paciente"), e um grupo com o paciente, onde ele fala com a secretaria, agenda, paga e recebe os treinos ("Paciente no Voz do Ser").</p>
+      </div>
+      <div class="card dark">
+        <h3>5. Time do Ser (Timão)</h3>
+        <p>Reúne todos os integrantes do time do Voz do Ser — terapeutas, recepcionistas, secretária, suporte e todos que desempenham alguma função no Instituto, não necessariamente atendendo pacientes. Qualquer assunto para todo o time passa por aqui.</p>
+        <ul>
+          <li>Comunicações para unir, celebrações e novidades que impactam a todos são sempre bem-vindas;</li>
+          <li>Sugestões e pedidos: comunique diretamente às supervisoras clínicas;</li>
+          <li>Se a secretária marcar seu "@", é sobre agendamento ou paciente seu — responda assim que possível ou avise que está ciente;</li>
+          <li>Priorize o grupo para assuntos comuns a todos; o que for particular, trate no particular, mesmo que depois vire assunto comum.</li>
+        </ul>
       </div>
     `
   },
@@ -565,21 +577,25 @@ const sections = [
   },
   {
     id:'estagio',
-    label:'Estágio & Parcerias',
-    title:'Estágio & Parcerias de Desconto',
-    sub:'Como funciona o estágio na clínica e os benefícios da equipe.',
+    label:'Estágio (Voucher)',
+    title:'Estágio (Voucher)',
+    sub:'Como funciona o estágio de atendimento na clínica.',
     html:`
       <div class="card">
         <h3>Atendimento de estágio na Clínica Voz do Ser</h3>
-        <p>Todos os alunos que estão na fase final do curso de formação de terapeutas da comunicação cumprem estágio em atendimento de Terapia da Comunicação na Clínica Voz do Ser, não remunerado, por meio da política dos vouchers.</p>
-        <p>Para realizar os atendimentos, é responsabilidade dos alunos seguir as orientações e condutas descritas neste manual — em especial nos temas Valores, Código de Conduta, Responsabilidades dos Terapeutas, Atendimentos Presenciais e Online, Imagem Profissional e Comunicação com o Paciente.</p>
+        <a href="https://drive.google.com/file/d/1gP31RvPlDv8JhYgzumKO_VA_4MSkGrTD/view?usp=sharing" class="cta-btn" style="display:flex; width:fit-content; margin:0 auto 14px; text-transform:uppercase; letter-spacing:0.03em;">Acesse a apostila Terapia da Comunicação ↗</a>
+        <p>Todos os alunos que estão na fase 5 do curso de formação de Terapeutas da Comunicação cumprem estágio em atendimento de Terapia da Comunicação na Clínica Voz do Ser, não remunerado, por meio da política dos vouchers.</p>
+        <p>Para realizar os atendimentos, é essencial que o aluno siga as orientações e condutas descritas nesta cartilha (com exceção do financeiro, que é específico para os terapeutas formados).</p>
+        <p>O aluno deve seguir a metodologia Comunicação com Propósito, com o passo a passo da Terapia da Comunicação contida na nossa apostila e treinada na fase 4 e nas oficinas da fase 5.</p>
+        <p>O primeiro atendimento tem supervisão direta, com uma dupla de Terapeuta Formado, depois, as supervisões são feitas em sala de aula, além do suporte constante dos professores e terapeutas do aluno na fase 5.</p>
         <h4>Ao finalizar o atendimento</h4>
         <ul>
           <li>Verifique se o paciente gostaria de dar sequência às terapias. Caso ele queira, já podem agendar a próxima sessão e comunicar à secretaria, que fará o agendamento na agenda oficial da clínica;</li>
           <li>Pós-atendimento: os terapeutas preenchem o relatório do paciente pelo link na descrição do grupo da turma;</li>
           <li>Dia seguinte: os terapeutas perguntam no grupo do paciente como ele está se sentindo após a terapia, como ele ficou.</li>
         </ul>
-        <h4>Secretaria responsável pelos vouchers</h4>
+        <a href="https://drive.google.com/drive/folders/10uBwqoyIQq4tOJ1sLBvF-3uTGM5SyTms?usp=drive_link" class="cta-btn">Relatório de atendimentos ↗</a>
+        <h4 style="margin-top:20px;">Secretaria responsável pelos vouchers</h4>
         <ul>
           <li>Preenche o formulário com as duplas de alunos e disponibilidades, todo final de mês;</li>
           <li>Envia o voucher de desconto ao solicitante, com as orientações devidas;</li>
@@ -590,8 +606,30 @@ const sections = [
           <li>Controla os reagendamentos.</li>
         </ul>
       </div>
+    `
+  },
+  {
+    id:'financeiro',
+    label:'Financeiro',
+    title:'Financeiro',
+    sub:'Políticas de pagamento dos pacientes, remuneração dos profissionais e parcerias.',
+    html:`
       <div class="card">
-        <h3>Parceria de descontos para integrantes da equipe</h3>
+        <h3>Políticas financeiras</h3>
+        <p>Todas as sessões deverão ser pagas antes da sua realização, em até 48 horas de antecedência. No caso de o paciente ter um pacote, a sugestão de renovação será feita pela secretaria após ele cumprir todas as sessões já pagas. Não há renovação de pacote se houver alguma sessão pendente.</p>
+        <div class="callout"><strong>Importante:</strong><p>Renovação de pacotes, cobranças e orientações financeiras são atribuições exclusivas da secretaria — o terapeuta não está autorizado a tratar assuntos financeiros com o paciente.</p></div>
+      </div>
+      <div class="card">
+        <h3>Pagamento do profissional</h3>
+        <p>Do valor de cada sessão, o Voz do Ser destina 40% à estrutura que sustenta o seu trabalho clínico: o cuidado metodológico e a supervisão, a gestão financeira, jurídica e fiscal, a comunicação e a captação de novos pacientes, e toda a operação que permite que você se dedique só ao que faz de melhor — atender. A parte do Terapeuta da Comunicação corresponde aos 60% restantes do valor de cada atendimento efetivamente realizado e cobrado pelo Voz do Ser.</p>
+        <ul>
+          <li>Atendimento em dupla (modalidade padrão da Terapia da Comunicação): os 60% são divididos igualmente entre os dois profissionais — 30% para cada um;</li>
+          <li>Atendimentos individuais — fonoaudiologia, aulas de canto, consultoria de carreira ou outros serviços prestados por um único profissional: os 60% são integralmente do(a) profissional responsável.</li>
+        </ul>
+        <p style="margin-top:14px;">Você receberá os valores dos seus atendimentos até o dia 5 de cada mês. Nesse dia, você também recebe um relatório detalhado, preparado pela Diretoria Financeira, com todos os atendimentos, cursos, descontos e a descrição dos serviços considerados no cálculo. Qualquer dúvida, fale com a Sabrina.</p>
+      </div>
+      <div class="card">
+        <h3>Parcerias</h3>
         <p>A equipe (terapeutas que atendem) e os alunos do Voz do Ser podem usufruir das seguintes parcerias:</p>
         <div class="contact-row"><span>Clínica Voz do Ser — Terapia da Comunicação</span><span class="pill">20% off</span></div>
         <div class="contact-row"><span>Otorrinolaringologistas</span><span class="pill">10% off</span></div>
@@ -599,51 +637,6 @@ const sections = [
         <div class="contact-row"><span style="padding-left:14px; color:#7d938f;">Dr. Bruno Pinna</span><span>(11) 98141-3166</span></div>
         <div class="contact-row"><span>Buddha Spa Itaim Bibi (seg. a sáb.)</span><span class="pill">15% off</span></div>
         <div class="contact-row"><span style="padding-left:14px; color:#7d938f;">Telefone</span><span>(11) 93240-2244</span></div>
-      </div>
-    `
-  },
-  {
-    id:'comunicacao-interna',
-    label:'Comunicação Interna',
-    title:'Comunicação Interna',
-    sub:'Como e para que usamos cada grupo do WhatsApp.',
-    html:`
-      <div class="card">
-        <p>Todos os grupos institucionais devem ser utilizados exclusivamente para suas respectivas finalidades, com objetividade, cordialidade e respeito.</p>
-      </div>
-      <div class="card">
-        <h3>1. Equipe de Atendimento VS</h3>
-        <p>Reúne somente os profissionais que atendem no Voz do Ser — terapeutas da comunicação e quem atende outras modalidades (fono, canto, carreira, expressividade). Trocamos informações sobre o Voz do Ser, avisos importantes, comunicados entre terapeutas e convites para celebrações, passeios e novidades.</p>
-      </div>
-      <div class="card">
-        <h3>2. Agendamentos Clínica Voz do Ser</h3>
-        <p>Grupo fechado, apenas para a secretária avisar sobre demandas do paciente ou solicitar horários para agendamento de sessão ou aula.</p>
-        <p>Ao ser marcado, o terapeuta envia suas opções de horário para o telefone particular da secretaria. Em sessões conjuntas, quem vir a mensagem primeiro aciona o parceiro no particular, alinha a agenda e apenas um dos dois responde à secretaria. Confirme com ✅ para sabermos que está ciente — após 8h sem resposta, a secretária reenvia um lembrete.</p>
-        <p>Ao retornar, a mensagem deve ser objetiva:</p>
-        <ul>
-          <li>Nome do paciente:</li>
-          <li>Nome dos terapeutas:</li>
-          <li>Possibilidades de dias e horários:</li>
-        </ul>
-        <div class="callout"><p style="margin:0;">Somente as informações acima deverão estar contidas na mensagem.</p></div>
-      </div>
-      <div class="card">
-        <h3>3. Grupos sobre pacientes</h3>
-        <p><strong>Pacientes de terapia:</strong> grupo com secretária, terapeutas e paciente — onde acontecem agendamento, cobrança e envio dos treinos, além de ser o canal com os terapeutas. Alguns pacientes pedem que a secretária não participe, por privacidade; nesses casos, as burocracias seguem no particular.</p>
-      </div>
-      <div class="card">
-        <h3>4. Pacientes de Programas de Comunicação</h3>
-        <p>Como esses programas envolvem diversos profissionais, temos um grupo com os cuidadores para acompanhamento do pacote e alinhamento de agendas ("Cuidadores do Paciente"), e um grupo com o paciente, onde ele fala com a secretaria, agenda, paga e recebe os treinos ("Paciente no Voz do Ser").</p>
-      </div>
-      <div class="card dark">
-        <h3>5. Time do Ser (Timão)</h3>
-        <p>Reúne todos os integrantes do time do Voz do Ser — terapeutas, recepcionistas, secretária, suporte e todos que desempenham alguma função no Instituto, não necessariamente atendendo pacientes. Qualquer assunto para todo o time passa por aqui.</p>
-        <ul>
-          <li>Comunicações para unir, celebrações e novidades que impactam a todos são sempre bem-vindas;</li>
-          <li>Sugestões e pedidos: comunique diretamente às supervisoras clínicas;</li>
-          <li>Se a secretária marcar seu "@", é sobre agendamento ou paciente seu — responda assim que possível ou avise que está ciente;</li>
-          <li>Priorize o grupo para assuntos comuns a todos; o que for particular, trate no particular, mesmo que depois vire assunto comum.</li>
-        </ul>
       </div>
     `
   },
@@ -674,9 +667,9 @@ const sections = [
         <p>O Voz do Ser atua em 4 frentes:</p>
         <ul>
           <li><strong>Institucional:</strong> CEOs e parte dos sócios, cuidando de metodologia, estratégia, finanças, jurídico, planejamento e marketing;</li>
-          <li><strong>Clínica Voz do Ser:</strong> espaço multidisciplinar dedicado à Terapia da Comunicação, Fono, Canto, Expressividade e Instrumentos;</li>
+          <li><strong>Clínica Voz do Ser:</strong> espaço multidisciplinar dedicado à Terapia da Comunicação, Carreira com Propósito, Mentoria de Comunicação, Assessoria Vocal Unificada, Fono, Canto, Expressividade e Instrumentos;</li>
           <li><strong>Corporativo:</strong> treinamentos, palestras e conversas guiadas para empresas;</li>
-          <li><strong>Escola:</strong> formação de terapeutas da comunicação, workshops, Ser em Cena, CEU, dança e outros cursos.</li>
+          <li><strong>Escola:</strong> formação de Terapeutas da Comunicação, workshops, Ser em Cena, CEU (Clube de Estudos de Um Curso em Milagres), Dança com Propósito e outros cursos.</li>
         </ul>
       </div>
       <div class="card">
